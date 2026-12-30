@@ -1,4 +1,4 @@
-// Cassino para dois. Rode com: node server.js
+// Jogos para dois. Rode com: node server.js
 const http = require('http');
 const fs = require('fs');
 const os = require('os');
@@ -212,11 +212,11 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.on('error', (e) => {
-  console.error(e.code === 'EADDRINUSE' ? `A porta ${PORT} já está em uso. O cassino já está aberto em outra janela?` : e.message);
+  console.error(e.code === 'EADDRINUSE' ? `A porta ${PORT} já está em uso. O jogo já está aberto em outra janela?` : e.message);
   process.exit(1);
 });
 server.listen(PORT, HOST, () => {
-  console.log('\n  CASSINO ABERTO\n');
+  console.log('\n  SALA ABERTA\n');
   console.log(`  Você:       http://localhost:${PORT}`);
   for (const l of links()) console.log(`  ${l.vpn ? 'Seu amigo: ' : 'Rede local:'} ${l.url}   (${l.name})`);
   console.log('\n  Deixe esta janela aberta enquanto jogam. Ctrl+C fecha.\n');
